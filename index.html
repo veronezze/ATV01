@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Plataforma de Alfabetização - Protótipo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Aprender Brincando</h1>
+      <nav aria-label="Navegação principal">
+        <button id="nav-home" class="nav-btn" aria-current="page">Início</button>
+        <button id="nav-stories" class="nav-btn">Histórias</button>
+        <button id="nav-games" class="nav-btn">Jogos</button>
+        <button id="nav-about" class="nav-btn">Sobre</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+    <!-- Página inicial -->
+    <section id="home" class="page">
+      <h2>Bem-vindo!</h2>
+      <p>Plataforma protótipo para apoiar a alfabetização infantil: histórias, atividades e jogos simples.</p>
+
+      <div class="cards">
+        <article class="card">
+          <h3>Histórias</h3>
+          <p>Leitura guiada com texto, áudio e atividades.</p>
+          <button id="goto-stories" class="primary">Ver Histórias</button>
+        </article>
+
+        <article class="card">
+          <h3>Jogos</h3>
+          <p>Atividades lúdicas: completar palavras e ligar correspondências.</p>
+          <button id="goto-games" class="primary">Jogar</button>
+        </article>
+
+        <article class="card">
+          <h3>Recursos</h3>
+          <p>Material de apoio para pais e professores.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Página de histórias -->
+    <section id="stories" class="page hidden" aria-hidden="true">
+      <h2>Histórias</h2>
+
+      <div id="music-tabs" role="tablist" aria-label="Músicas com questionário">
+        <button class="tab-btn" role="tab" aria-selected="true" aria-controls="song1" id="tab-song1" data-tab="song1">Música 1</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="song2" id="tab-song2" data-tab="song2">Música 2</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="song3" id="tab-song3" data-tab="song3">Música 3</button>
+      </div>
+
+      <div id="song1" class="tab-content" role="tabpanel" aria-labelledby="tab-song1">
+        <video width="560" height="315" controls>
+          <source src="videos/UPACAVALINHO.mp4" type="video/mp4">
+          Seu navegador não suporta o elemento de vídeo.
+        </video>
+        <h3>Questionário - Música 1</h3>
+        <form id="quiz1">
+          <label for="quiz1-q1">1. Qual é o tema principal da música?</label><br />
+          <input id="quiz1-q1" type="text" name="q1" required /><br /><br />
+          <label for="quiz1-q2">2. Cite uma palavra que você ouviu na música:</label><br />
+          <input id="quiz1-q2" type="text" name="q2" required /><br /><br />
+          <button type="submit" class="primary">Enviar respostas</button>
+        </form>
+        <div id="result1" role="alert" aria-live="polite"></div>
+      </div>
+
+      <div id="song2" class="tab-content hidden" role="tabpanel" aria-labelledby="tab-song2" aria-hidden="true">
+        <video width="560" height="315" controls>
+          <source src="videos/Formiguinha.mp4" type="video/mp4">
+          Seu navegador não suporta o elemento de vídeo.
+        </video>
+        <h3>Questionário - Música 2</h3>
+        <form id="quiz2">
+          <label for="quiz2-q1">1. Qual instrumento você mais escutou na música?</label><br />
+          <input id="quiz2-q1" type="text" name="q1" required /><br /><br />
+          <label for="quiz2-q2">2. A música é rápida ou lenta?</label><br />
+          <input id="quiz2-q2" type="text" name="q2" required /><br /><br />
+          <button type="submit" class="primary">Enviar respostas</button>
+        </form>
+        <div id="result2" role="alert" aria-live="polite"></div>
+      </div>
+
+      <div id="song3" class="tab-content hidden" role="tabpanel" aria-labelledby="tab-song3" aria-hidden="true">
+        <video width="560" height="315" controls>
+          <source src="videos/MestreAndré.mp4" type="video/mp4">
+          Seu navegador não suporta o elemento de vídeo.
+        </video>
+        <h3>Questionário - Música 3</h3>
+        <form id="quiz3">
+          <label for="quiz3-q1">1. Você gostou da música? Por quê?</label><br />
+          <input id="quiz3-q1" type="text" name="q1" required /><br /><br />
+          <label for="quiz3-q2">2. Qual é seu trecho favorito?</label><br />
+          <input id="quiz3-q2" type="text" name="q2" required /><br /><br />
+          <button type="submit" class="primary">Enviar respostas</button>
+        </form>
+        <div id="result3" role="alert" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Página de jogos -->
+    <section id="games" class="page hidden" aria-hidden="true">
+      <h2>Jogos</h2>
+
+      <div class="game-card" id="game-complete">
+        <h3>Completar palavra</h3>
+        <p>Digite a letra que falta e confirme.</p>
+        <div id="complete-area"></div>
+        <div class="game-controls">
+          <button id="check-complete" class="primary">Verificar</button>
+          <div id="complete-feedback" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <hr />
+
+      <div class="game-card" id="game-match">
+        <h3>Ligar pares</h3>
+        <p>Arraste a palavra até a figura correspondente.</p>
+        <div id="match-area" class="match-area"></div>
+        <div id="match-feedback" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Página sobre -->
+    <section id="about" class="page hidden" aria-hidden="true">
+      <h2>Sobre o projeto</h2>
+      <p>Protótipo criado por Felipe Neves Veroneze (RU 5173937) para Atividade Extensionista I - UNINTER.</p>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    &copy; 2025 Felipe Neves Veroneze
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
